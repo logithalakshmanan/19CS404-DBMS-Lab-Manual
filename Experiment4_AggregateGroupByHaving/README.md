@@ -62,6 +62,7 @@ PatientID;-- Paste your SQL code below for Question 1
 ```
 
 **Output:**
+
 <img width="935" height="675" alt="image" src="https://github.com/user-attachments/assets/dff1cc49-6097-462f-8364-e7b495165389" />
 
 
@@ -103,6 +104,7 @@ order by Frequency;
 What is the average dosage prescribed for each medication?
 
 Sample tablePrescriptions Table
+
 <img width="955" height="136" alt="image" src="https://github.com/user-attachments/assets/b85947ec-d2a7-403e-8a77-42f43b55e3b0" />
 
 For example:
@@ -168,6 +170,7 @@ from customer;
 ```
 
 **Output:**
+
 <img width="540" height="382" alt="image" src="https://github.com/user-attachments/assets/93018de1-085b-4a4e-95f5-4dbce0bf240e" />
 
 
@@ -199,7 +202,7 @@ where city = 'Noida';
 
 
 **Question 6**
----
+
 Write a SQL query to return the total number of rows in the 'customer' table where the city is not Noida.
 
 Sample table: customer
@@ -252,6 +255,7 @@ where city = 'Mumbai';
 ```
 
 **Output:**
+
 <img width="648" height="367" alt="image" src="https://github.com/user-attachments/assets/0bae27fd-a4e6-43cb-8aba-132a8a89842a" />
 
 
@@ -260,6 +264,7 @@ where city = 'Mumbai';
 Write the SQL query that accomplishes the selection of number of products for each category from products table which includes only those products where the category ID is greater than 2.
 
 Sample table: products
+
 <img width="790" height="172" alt="image" src="https://github.com/user-attachments/assets/f1c2e6dc-dd13-4a8f-a5e4-8fc1ee107c69" />
 
 For example:
@@ -277,6 +282,7 @@ group by category_id;
 ```
 
 **Output:**
+
 <img width="601" height="395" alt="image" src="https://github.com/user-attachments/assets/aaf01343-8b77-434c-bcab-41cf4bb70c61" />
 
 
@@ -285,7 +291,9 @@ group by category_id;
 Write the SQL query that achieves the selection of product names and the maximum price for each category from the "products" table, and includes only those products where the maximum price is greater than 15.
 
 Sample table: products
+
 <img width="785" height="172" alt="image" src="https://github.com/user-attachments/assets/e1b0b843-9328-4044-9a59-056c04c7ade0" />
+
 For example:
 
 Result
@@ -302,6 +310,7 @@ having max(price)>15;
 ```
 
 **Output:**
+
 <img width="827" height="437" alt="image" src="https://github.com/user-attachments/assets/2c0f929e-8dbb-4c5d-ab90-6dcb9e5189ed" />
 
 
@@ -310,7 +319,9 @@ having max(price)>15;
 Write the SQL query that accomplishes the grouping of data by age, calculates the maximum income for each age group, and includes only those age groups where the maximum income is greater than 2,000,000.
 
 Sample table: employee
+
 <img width="780" height="180" alt="image" src="https://github.com/user-attachments/assets/e94a8be6-de52-4edf-8db0-b3b30fba72a2" />
+
 For example:
 
 Result
@@ -327,6 +338,7 @@ having MAX(income)>2000000;
 ```
 
 **Output:**
+
 <img width="640" height="428" alt="image" src="https://github.com/user-attachments/assets/002fc313-d2d5-4079-b4d1-70ebeae8afa1" />
 
 
