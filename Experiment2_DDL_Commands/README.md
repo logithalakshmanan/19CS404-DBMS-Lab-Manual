@@ -103,125 +103,253 @@ CREATE TABLE Table_Name (
 );
 ```
 
+
 **Question 1**
+
 --
--- Paste Question 1 here
+
+Insert the below data into the Books table, allowing the Publisher and Year columns to take their default values.
+
+ISBN             Title                 Author
+---------------  --------------------  ---------------
+978-6655443321   Big Data Analytics    Karen Adams
+
+Note: The Publisher and Year columns will use their default values.
 
 ```sql
--- Paste your SQL code below for Question 1
+
+INSERT INTO Books (ISBN, Title, Author)
+VALUES ('978-6655443321','Big Data Analytics','Karen Adams');
+
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="953" height="258" alt="image" src="https://github.com/user-attachments/assets/d19ba3c6-f08e-44c3-a672-25a40e28d63b" />
+
+
 
 **Question 2**
+
 ---
--- Paste Question 2 here
+
+Create a table named Shipments with the following constraints:
+ShipmentID as INTEGER should be the primary key.
+ShipmentDate as DATE.
+SupplierID as INTEGER should be a foreign key referencing Suppliers(SupplierID).
+OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
 
 ```sql
--- Paste your SQL code below for Question 2
+
+CREATE TABLE Shipments(
+ShipmentID INTEGER Primary key,
+ShipmentDate DATE,
+SupplierID INTEGER,
+OrderID INTEGER,
+FOREIGN KEY (SupplierID) REFERENCES  Suppliers(SupplierID)
+FOREIGN KEY (OrderID) REFERENCES Orders(OrderID));
+
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1256" height="197" alt="image" src="https://github.com/user-attachments/assets/cf3428ad-e9e0-455a-861d-51aa981e10a4" />
+
+
 
 **Question 3**
+INSERT INTO Customers(CustomerID,Name,Address,City,ZipCode)
+VALUES (302,'Laura Croft','456 Elm St', 'Seattle', 98101),
+(303,'Bruce Wayne','789 Oak St','Gotham',10001);
 ---
--- Paste Question 3 here
 
 ```sql
--- Paste your SQL code below for Question 3
+
+INSERT INTO Customers(CustomerID,Name,Address,City,ZipCode)
+VALUES (302,'Laura Croft','456 Elm St', 'Seattle', 98101),
+(303,'Bruce Wayne','789 Oak St','Gotham',10001);
+
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1077" height="292" alt="image" src="https://github.com/user-attachments/assets/e203849d-ea76-4aa9-bff3-c3aaabbc510f" />
+
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+
+Create a new table named contacts with the following specifications:
+contact_id as INTEGER and primary key.
+first_name as TEXT and not NULL.
+last_name as TEXT and not NULL.
+email as TEXT.
+phone as TEXT and not NULL with a check constraint to ensure the length of phone is at least 10 characters
 
 ```sql
--- Paste your SQL code below for Question 4
+
+CREATE TABLE contacts (
+contact_id INTEGER primary key,
+first_name TEXT NOT NULL,
+last_name TEXT NOT NULL,
+email TEXT,
+phone TEXT NOT NULL CHECK (LENGTH(phone)>=10)
+);
+
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1351" height="205" alt="image" src="https://github.com/user-attachments/assets/695fb723-0ba4-4f34-b757-7c6eaca2c5d2" />
+
+
 
 **Question 5**
+
 ---
--- Paste Question 5 here
+
+Insert all employees from Former_employees into Employee
+
+Table attributes are EmployeeID, Name, Department, Salary
 
 ```sql
--- Paste your SQL code below for Question 5
+
+INSERT INTO Employee(EmployeeID, Name, Department, Salary)
+SELECT EmployeeID, Name, Department, Salary
+FROM Former_employees;
+
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="947" height="276" alt="image" src="https://github.com/user-attachments/assets/ab4cf089-ebd1-43f0-a7e7-f98c8839e49c" />
+
+
 
 **Question 6**
+
 ---
--- Paste Question 6 here
+create a table named jobs including columns job_id, job_title, min_salary and max_salary, and make sure that, the default value for job_title is blank and min_salary is 8000 and max_salary is NULL will be entered automatically at the time of insertion if no value assigned for the specified columns.
 
 ```sql
--- Paste your SQL code below for Question 6
+
+CREATE TABLE jobs (
+job_id INTEGER PRIMARY KEY,
+job_title TEXT DEFAULT ' ',
+min_salary INTEGER DEFAULT 8000,
+max_salary INTEGER DEFAULT NULL
+);
+
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1076" height="197" alt="image" src="https://github.com/user-attachments/assets/964d172f-1205-441c-bf42-dff78877e717" />
+
+
 
 **Question 7**
+
 ---
--- Paste Question 7 here
+
+Write a SQL query to Add a new column Mobilenumber as number in the Student_details table.
 
 ```sql
--- Paste your SQL code below for Question 7
+
+ALTER TABLE Student_details 
+ADD Mobilenumber number;
+
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1536" height="357" alt="image" src="https://github.com/user-attachments/assets/b77ff4e2-10ce-440f-823c-6888aa40c74e" />
+
+
 
 **Question 8**
+
 ---
--- Paste Question 8 here
+Create a table named Customers with the following columns:
+
+CustomerID as INTEGER
+Name as TEXT
+Email as TEXT
+JoinDate as DATETIME
 
 ```sql
--- Paste your SQL code below for Question 8
+
+CREATE TABLE Customers(
+CustomerID INTEGER,
+Name TEXT,
+Email TEXT,
+JoinDate DATETIME
+);
+
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1087" height="227" alt="image" src="https://github.com/user-attachments/assets/1c6725ef-1a9d-4824-8316-0e02b4a27a5b" />
+
+
 
 **Question 9**
+
 ---
--- Paste Question 9 here
+
+Write a SQL Query  to Rename attribute "name" to "first_name"  and add mobilenumber as number ,DOB as Date,State as varchar(30) in the table Companies. 
 
 ```sql
--- Paste your SQL code below for Question 9
+
+ALTER TABLE Companies
+RENAME COLUMN name to first_name;
+ALTER TABLE Companies
+ADD COLUMN mobilenumber number;
+ALTER TABLE Companies
+ADD COLUMN DOB Date;
+ALTER TABLE Companies
+ADD COLUMN State varchar(30);
+
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="907" height="242" alt="image" src="https://github.com/user-attachments/assets/08c56161-0cea-4109-8ce6-5a923af9d7b9" />
+
+
 
 **Question 10**
+
 ---
--- Paste Question 10 here
+
+Create a table named Employees with the following constraints:
+
+EmployeeID should be the primary key.
+FirstName and LastName should be NOT NULL.
+Email should be unique.
+Salary should be greater than 0.
+DepartmentID should be a foreign key referencing the Departments table.
 
 ```sql
--- Paste your SQL code below for Question 10
+
+CREATE TABLE Employees(
+EmployeeID INTEGER primary key,
+FirstName TEXT NOT NULL,
+LastName TEXT NOT NULL,
+Email TEXT UNIQUE,
+Salary REAL CHECK (Salary>0),
+DepartmentID INTEGER,
+FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID)
+);
+
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="1312" height="323" alt="image" src="https://github.com/user-attachments/assets/2233890b-7ea8-4927-a31e-ab8550822bfe" />
+
 
 
 ## RESULT
