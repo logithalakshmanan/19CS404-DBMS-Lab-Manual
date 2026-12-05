@@ -104,124 +104,350 @@ CREATE TABLE Table_Name (
 ```
 
 **Question 1**
+
 --
--- Paste Question 1 here
+
+Insert the below data into the Books table, allowing the Publisher and Year columns to take their default values.
+
+ISBN             Title                 Author
+---------------  --------------------  ---------------
+978-6655443321   Big Data Analytics    Karen Adams
+
+Note: The Publisher and Year columns will use their default values.
+ 
+ 
+For example:
+
+Test	Result
+SELECT ISBN, Title, Author
+FROM Books 
+
+
+ISBN             Title                 Author
+---------------  --------------------  ---------------
+978-6655443321   Big Data Analytics    Karen Adams
+
 
 ```sql
--- Paste your SQL code below for Question 1
+
+INSERT INTO Books (ISBN, Title, Author)
+VALUES ('978-6655443321','Big Data Analytics','Karen Adams');
+
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1256" height="197" alt="Screenshot 2026-12-05 195026" src="https://github.com/user-attachments/assets/14b79339-371b-4851-b679-d15eeefe2cf3" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+Create a table named Shipments with the following constraints:
+ShipmentID as INTEGER should be the primary key.
+ShipmentDate as DATE.
+SupplierID as INTEGER should be a foreign key referencing Suppliers(SupplierID).
+OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
+For example:
+
+Test	Result
+INSERT INTO Shipments (ShipmentID, ShipmentDate, SupplierID, OrderID) VALUES (2, '2024-08-03', 99, 1);
+Error: FOREIGN KEY constraint failed
+
 
 ```sql
--- Paste your SQL code below for Question 2
+
+CREATE TABLE Shipments(
+ShipmentID INTEGER Primary key,
+ShipmentDate DATE,
+SupplierID INTEGER,
+OrderID INTEGER,
+FOREIGN KEY (SupplierID) REFERENCES  Suppliers(SupplierID)
+FOREIGN KEY (OrderID) REFERENCES Orders(OrderID));
+
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="953" height="258" alt="Screenshot 2026-12-05 195048" src="https://github.com/user-attachments/assets/16ebb0a7-5735-422f-8de4-66a00697f129" />
+
 
 **Question 3**
+
 ---
--- Paste Question 3 here
+Insert the following customers into the Customers table:
+
+CustomerID  Name         Address     City        ZipCode
+----------  -----------  ----------  ----------  ----------
+302         Laura Croft  456 Elm St  Seattle     98101
+303         Bruce Wayne  789 Oak St  Gotham      10001
+For example:
+
+Test	Result
+SELECT * FROM Customers;
+
+CustomerID  Name         Address     City        ZipCode
+----------  -----------  ----------  ----------  ----------
+302         Laura Croft  456 Elm St  Seattle     98101
+303         Bruce Wayne  789 Oak St  Gotham      10001
 
 ```sql
--- Paste your SQL code below for Question 3
+
+INSERT INTO Customers(CustomerID,Name,Address,City,ZipCode)
+VALUES (302,'Laura Croft','456 Elm St', 'Seattle', 98101),
+(303,'Bruce Wayne','789 Oak St','Gotham',10001);
+
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1077" height="292" alt="Screenshot 2026-12-05 195157" src="https://github.com/user-attachments/assets/f360d9ab-0b6a-4e88-9f65-e929083b4695" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+Create a new table named contacts with the following specifications:
+contact_id as INTEGER and primary key.
+first_name as TEXT and not NULL.
+last_name as TEXT and not NULL.
+email as TEXT.
+phone as TEXT and not NULL with a check constraint to ensure the length of phone is at least 10 characters.
+For example:
+
+Test	Result
+INSERT INTO contacts (contact_id, first_name, last_name, email, phone) VALUES (1, 'John', 'Doe', 'john.doe@example.com', '1234567890');
+SELECT * FROM contacts;
+contact_id  first_name  last_name   email                 phone
+----------  ----------  ----------  --------------------  ----------
+1           John        Doe         john.doe@example.com  1234567890
 
 ```sql
--- Paste your SQL code below for Question 4
+
+CREATE TABLE contacts (
+contact_id INTEGER primary key,
+first_name TEXT NOT NULL,
+last_name TEXT NOT NULL,
+email TEXT,
+phone TEXT NOT NULL CHECK (LENGTH(phone)>=10)
+);
+
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1351" height="205" alt="Screenshot 2026-12-05 195245" src="https://github.com/user-attachments/assets/ecc25ab2-e53e-4094-9e2e-ecfc78f43892" />
+
 
 **Question 5**
+
 ---
--- Paste Question 5 here
+Insert all employees from Former_employees into Employee
+
+Table attributes are EmployeeID, Name, Department, Salary
+
+For example:
+
+Test	Result
+select * from Employee;
+EmployeeID  Name        Department  Salary
+----------  ----------  ----------  ----------
+201         John Doe    HR          50000
+202         Jane Smith  Engineerin  75000
+203         Emily Davi  Marketing   60000
 
 ```sql
--- Paste your SQL code below for Question 5
+
+INSERT INTO Employee(EmployeeID, Name, Department, Salary)
+SELECT EmployeeID, Name, Department, Salary
+FROM Former_employees;
+
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="947" height="276" alt="Screenshot 2026-12-05 195323" src="https://github.com/user-attachments/assets/3428152c-e875-4dd8-a6bc-b95a52a71c7e" />
+
 
 **Question 6**
+
 ---
--- Paste Question 6 here
+
+create a table named jobs including columns job_id, job_title, min_salary and max_salary, and make sure that, the default value for job_title is blank and min_salary is 8000 and max_salary is NULL will be entered automatically at the time of insertion if no value assigned for the specified columns.
+For example:
+
+Test	Result
+INSERT INTO jobs (job_id, job_title, min_salary, max_salary) VALUES (1, 'Software Engineer', 9000, 15000);
+SELECT * FROM jobs;
+job_id      job_title          min_salary  max_salary
+----------  -----------------  ----------  ----------
+1           Software Engineer  9000        15000
 
 ```sql
--- Paste your SQL code below for Question 6
+
+CREATE TABLE jobs (
+job_id INTEGER PRIMARY KEY,
+job_title TEXT DEFAULT ' ',
+min_salary INTEGER DEFAULT 8000,
+max_salary INTEGER DEFAULT NULL
+);
+
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1076" height="197" alt="Screenshot 2026-12-05 195420" src="https://github.com/user-attachments/assets/ed9aff68-5181-4127-ab08-6ab1600d42c7" />
+
 
 **Question 7**
+
 ---
--- Paste Question 7 here
+Write a SQL query to Add a new column Mobilenumber as number in the Student_details table.
+
+Sample table: Student_details
+
+ cid              name             type             notnu  dflt_value  pk
+---------------  ---------------  ---------------  -----  ----------  ----------
+0                RollNo           int              0                  1
+1                Name             VARCHAR(100)     1                  0
+2                Gender           TEXT             1                  0
+3                Subject          VARCHAR(30)      0                  0
+4                MARKS            INT (3)          0                  0
+For example:
+
+Test	Result
+pragma table_info('Student_details');
+cid    name             type             notnu  dflt_value  pk
+-----  ---------------  ---------------  -----  ----------  ----------
+0      RollNo           int              0                  1
+1      Name             VARCHAR(100)     1                  0
+2      Gender           TEXT             1                  0
+3      Subject          VARCHAR(30)      0                  0
+4      MARKS            INT (3)          0                  0
+5      Mobilenumber     number           0                  0
 
 ```sql
--- Paste your SQL code below for Question 7
+
+ALTER TABLE Student_details 
+ADD Mobilenumber number;
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1536" height="357" alt="Screenshot 2026-12-05 195740" src="https://github.com/user-attachments/assets/b9fc85a8-5583-4f75-b1dc-f04a7f78703a" />
+
 
 **Question 8**
+
 ---
--- Paste Question 8 here
+Create a table named Customers with the following columns:
+
+CustomerID as INTEGER
+Name as TEXT
+Email as TEXT
+JoinDate as DATETIME
+For example:
+
+Test	Result
+pragma table_info('Customers');
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           CustomerID  INTEGER     0                       0
+1           Name        TEXT        0                       0
+2           Email       TEXT        0                       0
+3           JoinDate    DATETIME    0                       0
+
 
 ```sql
--- Paste your SQL code below for Question 8
+
+CREATE TABLE Customers(
+CustomerID INTEGER,
+Name TEXT,
+Email TEXT,
+JoinDate DATETIME
+);
+
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1087" height="227" alt="Screenshot 2026-12-05 195832" src="https://github.com/user-attachments/assets/a0ff7d0d-011f-4dcd-a66d-2e6fd6ba5ccc" />
+
 
 **Question 9**
+
 ---
--- Paste Question 9 here
+
+Write a SQL Query  to Rename attribute "name" to "first_name"  and add mobilenumber as number ,DOB as Date,State as varchar(30) in the table Companies. 
+
+For example:
+
+Test	Result
+pragma table_info('Companies');
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           id          int         0                       0
+1           first_name  varchar(50  0                       0
+2           address     text        0                       0
+3           email       varchar(50  0                       0
+4           phone       varchar(10  0                       0
+5           mobilenumb  number      0                       0
+6           DOB         Date        0                       0
+7           State       varchar(30  0                       0
 
 ```sql
--- Paste your SQL code below for Question 9
+
+ALTER TABLE Companies
+RENAME COLUMN name to first_name;
+ALTER TABLE Companies
+ADD COLUMN mobilenumber number;
+ALTER TABLE Companies
+ADD COLUMN DOB Date;
+ALTER TABLE Companies
+ADD COLUMN State varchar(30);
+
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="907" height="242" alt="Screenshot 2026-12-05 195936" src="https://github.com/user-attachments/assets/2fa20cb0-f1ac-4516-8b90-2a9b33cf0eca" />
+
 
 **Question 10**
+
 ---
--- Paste Question 10 here
+Create a table named Employees with the following constraints:
+
+EmployeeID should be the primary key.
+FirstName and LastName should be NOT NULL.
+Email should be unique.
+Salary should be greater than 0.
+DepartmentID should be a foreign key referencing the Departments table.
+For example:
+
+Test	Result
+-- Attempt to insert a record with NULL FirstName
+INSERT INTO Employees (EmployeeID, FirstName, LastName, Email, Salary, DepartmentID)
+VALUES (1, NULL, 'Doe', 'john.doe@example.com', 50000, 1);
+Error: NOT NULL constraint failed: Employees.FirstName
+
 
 ```sql
--- Paste your SQL code below for Question 10
+
+CREATE TABLE Employees(
+EmployeeID INTEGER primary key,
+FirstName TEXT NOT NULL,
+LastName TEXT NOT NULL,
+Email TEXT UNIQUE,
+Salary REAL CHECK (Salary>0),
+DepartmentID INTEGER,
+FOREIGN KEY (DepartmentID) REFERENCES Departments(DepartmentID)
+);
+
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="1312" height="323" alt="Screenshot 2026-12-05 200025" src="https://github.com/user-attachments/assets/05dec6a7-7d14-40f8-aaa1-f93b5ceccfdf" />
+
 
 
 ## RESULT
